@@ -1,0 +1,8 @@
+<h1>Trang chủ</h1>
+<p>
+  <% if user_signed_in? %>
+    Xin chào <%= current_user.email %> 👋
+  <% else %>
+    Vui lòng đăng nhập để tiếp tục.
+  <% end %>
+</p>

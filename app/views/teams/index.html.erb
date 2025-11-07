@@ -1,0 +1,31 @@
+<h1>Danh sách Team</h1>
+
+<%= form_with url: teams_path, method: :get, local: true do |f| %>
+  <%= f.text_field :q, value: params[:q], placeholder: "Tìm kiếm tên team..." %>
+  <%= f.submit "Tìm kiếm" %>
+<% end %>
+
+<p><%= link_to "➕ Thêm Team", new_team_path %></p>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tên Team</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @teams.each do |team| %>
+      <tr>
+        <td><%= team.id %></td>
+        <td><%= team.name %></td>
+        <td>
+          <%= link_to "✏️ Sửa", edit_team_path(team) %> |
+          <%= link_to "🗑 Xóa", team_path(team),
+                      data: { turbo_method: :delete, confirm: "Bạn có chắc muốn xóa?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,38 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: rails_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: mock_ruby_development
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    user: root
+    container_name: rails_web
+    command: bash -c "rm -f tmp/pids/server.pid && sleep 10 && bin/rails db:prepare && bin/rails server -b 0.0.0.0 -p 3000"
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+    ports:
+      - "3000:3000"
+    environment:
+      RAILS_ENV: development
+      BUNDLE_DEPLOYMENT: "false"
+      BUNDLE_WITHOUT: ""
+      DATABASE_HOST: db
+      DATABASE_USER: root
+      DATABASE_PASSWORD: password
+    depends_on:
+      - db
+
+volumes:
+  db_data:
+  bundle_cache:

@@ -1,0 +1,15 @@
+<nav style="background: #f8f8f8; padding: 10px; border-bottom: 1px solid #ddd;">
+  <% if user_signed_in? %>
+    <strong>Xin chào <%= current_user.email %></strong> |
+    <%= nav_link "🏠 Trang chủ", root_path %> |
+    <%= nav_link "👥 Teams", teams_path %> |
+    <% if current_user.admin_or_super? %>
+      <%= link_to "👤 Users", users_path %> |
+    <% end %>
+    <%= link_to "🚪 Đăng xuất", destroy_user_session_path, data: { turbo_method: :delete } %>
+  <% else %>
+    <%= nav_link "🏠 Trang chủ", root_path %> |
+    <%= nav_link "🔑 Đăng nhập", new_user_session_path %> |
+    <%= nav_link "📝 Đăng ký", new_user_registration_path %>
+  <% end %>
+</nav>

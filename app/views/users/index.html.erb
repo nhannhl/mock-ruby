@@ -1,0 +1,48 @@
+<h1>Danh sách Users</h1>
+
+<%= form_with url: users_path, method: :get, local: true do |f| %>
+  <%= f.text_field :q, value: params[:q], placeholder: "Tìm kiếm email..." %>
+  <%= f.submit "Tìm kiếm" %>
+<% end %>
+
+<% if current_user.admin_or_super? %>
+  <p><%= link_to "➕ Thêm User", new_user_path %></p>
+<% end %>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>Avatar</th>
+      <th>Email</th>
+      <th>Team</th>
+      <th>Role</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td>
+          <% if user.avatar.attached? %>
+            <%= image_tag user.avatar.variant(resize_to_fill: [50, 50]) %>
+          <% else %>
+            (no avatar)
+          <% end %>
+        </td>
+        <td><%= user.email %></td>
+        <td><%= user.team&.name || "-" %></td>
+        <td><%= user.role.titleize %></td>
+        <td>
+          <% if current_user.super_admin? || (current_user.admin? && user.user?) || current_user == user %>
+            <%= link_to "✏️ Sửa", edit_user_path(user) %> |
+          <% end %>
+          
+          <% if current_user.super_admin? || (current_user.admin? && user.user?) %>
+            <%= link_to "🗑 Xóa", user_path(user),
+                        data: { turbo_method: :delete, confirm: "Bạn có chắc muốn xóa?" } %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
